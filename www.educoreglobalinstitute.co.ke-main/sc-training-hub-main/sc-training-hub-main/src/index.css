@@ -1,0 +1,180 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 215 35% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 16%;
+
+    --primary: 210 88% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 25% 93%;
+    --secondary-foreground: 215 30% 20%;
+
+    --muted: 210 25% 94%;
+    --muted-foreground: 215 16% 40%;
+
+    --accent: 45 96% 52%;
+    --accent-foreground: 215 35% 16%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 22% 86%;
+    --input: 210 22% 86%;
+    --ring: 210 88% 32%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(210 88% 32%) 0%, hsl(45 96% 52%) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(210 88% 32% / 0.12);
+    --card-shadow-hover: 0 12px 32px -8px hsl(210 88% 32% / 0.2);
+    --glass-bg: hsl(0 0% 100% / 0.8);
+    --text-gradient: linear-gradient(135deg, hsl(210 88% 32%) 0%, hsl(45 96% 52%) 100%);
+
+    --sidebar-background: 210 22% 98%;
+    --sidebar-foreground: 215 18% 22%;
+    --sidebar-primary: 210 88% 32%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 25% 93%;
+    --sidebar-accent-foreground: 215 30% 20%;
+    --sidebar-border: 210 22% 86%;
+    --sidebar-ring: 210 88% 32%;
+  }
+
+  .dark {
+    --background: 214 48% 8%;
+    --foreground: 210 30% 96%;
+
+    --card: 214 42% 11%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 214 42% 11%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 207 82% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 27% 17%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 214 27% 17%;
+    --muted-foreground: 212 20% 70%;
+
+    --accent: 45 95% 54%;
+    --accent-foreground: 215 35% 16%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 24% 22%;
+    --input: 214 24% 22%;
+    --ring: 207 82% 62%;
+
+    --sidebar-background: 214 42% 12%;
+    --sidebar-foreground: 210 30% 96%;
+    --sidebar-primary: 207 82% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 27% 17%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 214 24% 22%;
+    --sidebar-ring: 207 82% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-image:
+      radial-gradient(circle at 10% 5%, hsl(210 88% 32% / 0.08), transparent 40%),
+      radial-gradient(circle at 90% 0%, hsl(45 96% 52% / 0.08), transparent 35%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+  }
+
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 60s linear infinite;
+  }
+
+  .animate-marquee2 {
+    animation: marquee2 60s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @keyframes marquee2 {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0%); }
+  }
+}
